@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuraTask | مخطط يومك الذكي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.min.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>
+<rect width='64' height='64' rx='18' fill='%234f46e5'/>
+<path d='M20 32L28 40L44 24' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/>
+<circle cx='22' cy='20' r='4' fill='white' opacity='0.8'/>
+<circle cx='42' cy='18' r='4' fill='white' opacity='0.8'/>
+<circle cx='50' cy='32' r='4' fill='white' opacity='0.8'/>
+</svg>">
+
+</head>
+<body>
+    <!-- خلفية متحركة تفاعلية -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+
+    <div class="app-container">
+        <header class="glass-component text-center header-section fade-in">
+            <div class="brand-mark">
+                <svg viewBox="0 0 48 48" class="brand-logo" aria-hidden="true">
+                    <circle cx="24" cy="24" r="21" class="brand-ring"/>
+                    <path d="M15 30 L15 18 L24 28 L33 18 L33 30" class="brand-path"/>
+                </svg>
+                <span class="brand-name">NeuraTask</span>
+            </div>
+            <h1 class="main-title">مخطط يومك الذكي ✨</h1>
+            <p class="subtitle">نظم وقتك بذكاء. اترك التخطيط للذكاء الاصطناعي وركز على الإنجاز.</p>
+        </header>
+
+        <!-- كروت الإحصائيات -->
+        <section class="stats-row slide-up">
+            <div class="glass-component stat-card">
+                <span class="stat-icon">📋</span>
+                <div class="stat-info">
+                    <span class="stat-value tasks-count">0 مهام</span>
+                    <span class="stat-label">مهام النهاردة</span>
+                </div>
+            </div>
+            <div class="glass-component stat-card">
+                <span class="stat-icon">🔥</span>
+                <div class="stat-info">
+                    <span class="stat-value progress-percentage">0%</span>
+                    <span class="stat-label">نسبة الإنجاز</span>
+                </div>
+            </div>
+            <div class="glass-component stat-card mood-card">
+                <span class="stat-icon" id="moodIcon">🙂</span>
+                <div class="stat-info">
+                    <span class="stat-value" id="moodValue">طبيعي</span>
+                    <span class="stat-label">حالتك دلوقتي</span>
+                </div>
+            </div>
+        </section>
+
+        <main class="main-content">
+            <!-- منطقة الإدخال -->
+            <section class="glass-component input-section slide-up">
+                <!-- اختيار الحالة المزاجية -->
+                <div class="mood-selector" role="group" aria-label="اختر حالتك المزاجية">
+                    <button type="button" class="mood-btn" data-mood="مرهق" data-icon="😴">😴 مرهق</button>
+                    <button type="button" class="mood-btn active" data-mood="طبيعي" data-icon="🙂">🙂 طبيعي</button>
+                    <button type="button" class="mood-btn" data-mood="متحمس" data-icon="⚡">⚡ متحمس</button>
+                </div>
+
+                <div class="input-wrapper">
+                    <label for="dailyInput" class="sr-only">اكتب تفاصيل يومك</label>
+                    <textarea
+                        id="dailyInput"
+                        class="glass-input"
+                        rows="4"
+                        placeholder="مثال: عندي 8 ساعات شغل أساسي، ومحتاج أذاكر 3 ساعات، ومش عايز أفوت تمرين الجيم (ساعتين)..."></textarea>
+                </div>
+
+                <!-- اقتراحات سريعة -->
+                <div class="quick-chips">
+                    <button type="button" class="chip" data-text="مذاكرة ساعتين">📚 مذاكرة ساعتين</button>
+                    <button type="button" class="chip" data-text="تمرين جيم ساعة">💪 جيم ساعة</button>
+                    <button type="button" class="chip" data-text="اجتماع شغل الساعة 11">💼 اجتماع شغل</button>
+                    <button type="button" class="chip" data-text="وقت راحة نص ساعة">☕ وقت راحة</button>
+                </div>
+
+                <button id="planBtn" class="glass-button glow-effect">
+                    <span class="btn-text">توليد خطة اليوم</span>
+                    <span class="btn-icon">🚀</span>
+                </button>
+            </section>
+
+            <!-- لوحة المهام -->
+            <section class="glass-component board-section slide-up-delayed">
+                <header class="board-header">
+                    <div class="header-info">
+                        <h2>المهام المجدولة</h2>
+                    </div>
+                    <div class="progress-wrapper">
+                        <div class="progress-info">
+                            <span class="progress-text">نسبة الإنجاز</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="progressBar"></div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- فلاتر التصنيف -->
+                <div class="filter-tabs" role="tablist" aria-label="فلترة المهام">
+                    <button type="button" class="filter-tab active" data-filter="all">الكل</button>
+                    <button type="button" class="filter-tab" data-filter="work">💼 شغل</button>
+                    <button type="button" class="filter-tab" data-filter="study">📚 مذاكرة</button>
+                    <button type="button" class="filter-tab" data-filter="health">💪 صحة</button>
+                    <button type="button" class="filter-tab" data-filter="general">🗂️ عام</button>
+                </div>
+
+                <div id="tasksContainer" class="tasks-grid">
+                    <!-- حالة فارغة (Empty State) -->
+                    <div class="glass-card empty-state text-center">
+                        <div class="empty-icon">📝</div>
+                        <h3>لا توجد مهام حالياً</h3>
+                        <p>أدخل تفاصيل يومك بالأعلى ليقوم الذكاء الاصطناعي ببناء جدولك.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+<script>
+
+    // اختيار الحالة المزاجية
+    const moodBtns = document.querySelectorAll('.mood-btn');
+    const moodIcon = document.getElementById('moodIcon');
+    const moodValue = document.getElementById('moodValue');
+    moodBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            moodBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            moodIcon.textContent = btn.dataset.icon;
+            moodValue.textContent = btn.dataset.mood;
+        });
+    });
+
+    // اقتراحات سريعة تضيف نص للـ textarea
+    const chips = document.querySelectorAll('.chip');
+    const dailyInput = document.getElementById('dailyInput');
+    chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+            const current = dailyInput.value.trim();
+            dailyInput.value = current ? `${current}، ${chip.dataset.text}` : chip.dataset.text;
+            dailyInput.focus();
+        });
+    });
+
+    // فلاتر تصنيف المهام (بتشتغل بعد ما app.js يولّد الكروت)
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const tasksContainer = document.getElementById('tasksContainer');
+    filterTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            filterTabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const filter = tab.dataset.filter;
+            const cards = tasksContainer.querySelectorAll('.glass-card:not(.empty-state)');
+            cards.forEach(card => {
+                const category = card.dataset.category;
+                card.style.display = (filter === 'all' || category === filter) ? '' : 'none';
+            });
+        });
+    });
+</script>
+<script type="module" src="app.js"></script></body>
+
+</html>
